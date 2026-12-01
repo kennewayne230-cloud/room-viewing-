@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Room Viewing Booking</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #6b7280;
+      --line: #d8d8d8;
+      --soft: #f7f7f7;
+      --accent: #171717;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 14px 40px;
+      background: #f5f5f5;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .page {
+      width: 100%;
+      max-width: 610px;
+      margin: 0 auto;
+      padding: 28px 30px 30px;
+      background: #fff;
+      border: 1px solid #ededed;
+      border-radius: 14px;
+      box-shadow: 0 5px 24px rgba(0,0,0,.05);
+    }
+    h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.2; letter-spacing: -.5px; }
+    .intro { margin: 0 0 19px; color: #4b4b4b; font-size: 13px; }
+    .fee-note {
+      margin: 0 0 20px;
+      padding: 13px 14px;
+      border: 1px solid #e5e5e5;
+      border-radius: 9px;
+      background: #fafafa;
+      font-size: 13px;
+    }
+    .fee-note strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .field { margin: 0 0 15px; }
+    label, .group-label {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .required { color: #b42318; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="time"], select, textarea {
+      display: block;
+      width: 100%;
+      min-height: 43px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cfcfcf;
+      border-radius: var(--radius);
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: #555;
+      box-shadow: 0 0 0 3px rgba(0,0,0,.06);
+    }
+    input::placeholder, textarea::placeholder { color: #9a9a9a; }
+    .phone-wrap { display: flex; gap: 8px; }
+    .phone-wrap select { width: 92px; flex: 0 0 92px; }
+    .phone-wrap input { min-width: 0; flex: 1; }
+    .location-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .small-button {
+      min-height: 34px;
+      padding: 7px 11px;
+      border: 1px solid #d1d1d1;
+      border-radius: 8px;
+      background: #fff;
+      color: #222;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .hint { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .radio-list { display: grid; gap: 8px; }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 39px;
+      padding: 8px 11px;
+      border: 1px solid #d5d5d5;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .radio-option input { margin: 0; accent-color: #111; }
+    .account {
+      margin: 18px 0 16px;
+      padding: 14px;
+      border: 1px solid #e1e1e1;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+    .account h2 { margin: 0 0 9px; font-size: 16px; }
+    .account-line { margin: 4px 0; font-size: 12px; }
+    .account-line strong { display: inline-block; min-width: 118px; }
+    .account-number { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+    .upload {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 1px dashed #bdbdbd;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 12px;
+    }
+    .confirmation {
+      margin: 18px 0;
+      color: #333;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .submit {
+      width: 100%;
+      min-height: 47px;
+      margin-top: 5px;
+      border: 0;
+      border-radius: 999px;
+      background: #171717;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit:hover { background: #333; }
+    .submit:disabled { opacity: .65; cursor: wait; }
+    .fine-print { margin: 12px 0 0; color: #777; text-align: center; font-size: 10px; }
+    .status { margin-top: 10px; font-size: 12px; color: #555; }
+    @media (max-width: 520px) {
+      body { padding: 0; background: #fff; }
+      .page { padding: 23px 19px 28px; border: 0; border-radius: 0; box-shadow: none; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Room Viewing Booking</h1>
+    <p class="intro">
+      Use this form to request a room viewing. A GH₵100 booking payment is required in advance,
+      with the remaining GH₵100 payable after the viewing. Viewing appointments cannot be
+      scheduled or confirmed until the initial payment is received.
+    </p>
+
+    <div class="fee-note">
+      <strong>Viewing fee: GH₵200 total.</strong>
+      A GH₵100 booking payment is required in advance to schedule and confirm your viewing.
+      The remaining GH₵100 is payable after the viewing.
+    </div>
+
+    <form action="https://formsubmit.co/kennewayne230@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="New Room Viewing Booking Request">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"
+             style="position:absolute;left:-9999px;width:1px;height:1px;">
+
+      <div class="field">
+        <label for="full-name">Full name <span class="required">*</span></label>
+        <input id="full-name" name="Full name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number <span class="required">*</span></label>
+        <div class="phone-wrap">
+          <select name="Phone country code" aria-label="Phone country code">
+            <option value="+233">GH +233</option>
+            <option value="+234">NG +234</option>
+            <option value="+1">US +1</option>
+            <option value="+44">UK +44</option>
+          </select>
+          <input id="phone" name="Phone number" type="tel" placeholder="Enter your phone number" autocomplete="tel-national" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="location">Room viewing location <span class="required">*</span></label>
+        <input id="location" name="Room viewing location" type="text" placeholder="Enter or share the location you want to view" required>
+        <div class="location-actions">
+          <button class="small-button" type="button" id="use-location">◎ Use my current location</button>
+        </div>
+        <p class="hint" id="location-status">You can type the property area or use the button to share your current location.</p>
+      </div>
+
+      <div class="field">
+        <label for="view-date">Preferred viewing date <span class="required">*</span></label>
+        <input id="view-date" name="Preferred viewing date" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="view-time">Preferred viewing time <span class="required">*</span></label>
+        <input id="view-time" name="Preferred viewing time" type="time" required>
+      </div>
+
+      <div class="field">
+        <span class="group-label">Booking payment method <span class="required">*</span></span>
+        <div class="radio-list">
+          <label class="radio-option"><input type="radio" name="Booking payment method" value="Mobile Money" checked required> Mobile Money</label>
+          <label class="radio-option"><input type="radio" name="Booking payment method" value="Bank transfer"> Bank transfer</label>
+          <label class="radio-option"><input type="radio" name="Booking payment method" value="Other electronic payment"> Other electronic payment</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reference">Booking payment reference <span class="required">*</span></label>
+        <input id="reference" name="Booking payment reference" type="text" placeholder="Enter your GH₵100 payment reference" required>
+      </div>
+
+      <div class="field">
+        <span class="group-label">Do you agree to pay the remaining GH₵100 after the viewing? <span class="required">*</span></span>
+        <div class="radio-list">
+          <label class="radio-option"><input type="radio" name="Agrees to pay remaining GH₵100" value="Yes" required> Yes</label>
+          <label class="radio-option"><input type="radio" name="Agrees to pay remaining GH₵100" value="No"> No</label>
+        </div>
+      </div>
+
+      <section class="account" aria-labelledby="account-title">
+        <h2 id="account-title">Account Details</h2>
+        <p class="account-line"><strong>Account Name:</strong> Albert Atsu</p>
+        <p class="account-line"><strong>Account Number:</strong> <span class="account-number">0265852490</span></p>
+        <p class="account-line"><strong>Service:</strong> AirtelTigo</p>
+      </section>
+
+      <div class="field">
+        <label for="receipt">Upload proof of payment to validate your booking <span class="required">*</span></label>
+        <input class="upload" id="receipt" name="Payment receipt" type="file" accept="image/*,.pdf" required>
+        <p class="hint">Accepted: image or PDF. Maximum combined upload size is 10 MB.</p>
+      </div>
+
+      <p class="confirmation">
+        Once you make the initial GH₵100 booking payment, I will arrange and confirm a suitable
+        viewing time with you. I will then coordinate with the landlord or person in charge of
+        the property to ensure the place is ready for viewing. After you arrive and inspect the
+        property, you will pay the remaining GH₵100 viewing fee. If you are satisfied with the
+        property and wish to proceed with renting it, I will guide you through the next steps.
+      </p>
+
+      <button class="submit" type="submit">Submit Booking Request</button>
+      <p class="fine-print">Your booking details and uploaded payment receipt will be sent securely to the booking contact email.</p>
+    </form>
+  </main>
+
+  <script>
+    const dateInput = document.getElementById('view-date');
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 10);
+    dateInput.min = localToday;
+
+    document.getElementById('use-location').addEventListener('click', () => {
+      const status = document.getElementById('location-status');
+      const locationField = document.getElementById('location');
+      if (!navigator.geolocation) {
+        status.textContent = 'Location sharing is not supported by this browser. Please type the location.';
+        return;
+      }
+      status.textContent = 'Requesting your permission to share your current location…';
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          locationField.value = `Current location coordinates: ${coords.latitude.toFixed(6)}, ${coords.longitude.toFixed(6)}`;
+          status.textContent = 'Your location has been added. You can edit it before submitting.';
+        },
+        () => {
+          status.textContent = 'Location permission was not granted. Please type the property location instead.';
+        },
+        { enableHighAccuracy: false, timeout: 10000 }
+      );
+    });
+  </script>
+</body>
+</html>
